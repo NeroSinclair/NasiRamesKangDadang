@@ -11,83 +11,72 @@ Repository ini dibuat untuk memenuhi tugas **Praktikum Rekayasa Perangkat Lunak 
 
 ## 📌 Tentang Project
 
-**Nasi Rames Kang Dadang** merupakan aplikasi yang dikembangkan sebagai project dalam Praktikum Rekayasa Perangkat Lunak 2.
+**Nasi Rames Kang Dadang** merupakan aplikasi desktop yang dikembangkan untuk membantu pengelolaan usaha nasi rames, mulai dari pengelolaan menu, stok bahan, transaksi pembelian, pembayaran, hingga laporan penjualan.
 
-Aplikasi ini dibuat menggunakan **Java** dan dikembangkan melalui **Apache NetBeans**.
+Aplikasi dikembangkan menggunakan Java dengan Apache NetBeans dan MySQL sebagai database.
 
 ## 🛠️ Teknologi yang Digunakan
 
-Java — Bahasa pemrograman utama.
+- Java Swing
+- Apache NetBeans
+- MySQL
+- JDBC
+- Hibernate ORM
+- Spring Framework
+- Maven
+- JasperReports
 
-Java Swing — Pembuatan antarmuka aplikasi desktop.
+## 📚 Progress Pengembangan
 
-Apache NetBeans — IDE pengembangan aplikasi.
+### RPL M3 — Database dan Transaksi
 
-MySQL & Laragon — Penyimpanan dan pengelolaan database.
+- Menghubungkan aplikasi dengan database MySQL.
+- Membuat tampilan stok bahan.
+- Menambahkan fitur transaksi pembelian.
+- Menambahkan proses pembayaran.
+- Menyimpan transaksi yang berhasil dibayar ke dalam riwayat pembayaran.
 
-JDBC — Koneksi dan pengolahan database secara langsung.
+### RPL M5 — Implementasi Spring Framework dan Hibernate
 
-Hibernate ORM — Pemetaan tabel database menjadi objek Java.
+- Mengintegrasikan Spring Framework dan Hibernate ORM dengan database MySQL.
+- Menambahkan konfigurasi `applicationContext.xml`.
+- Mengimplementasikan entity untuk pemetaan data ke database.
+- Membuat `BahanService.java` dan `SpringUtil.java` untuk pengelolaan data dan konfigurasi Spring.
+- Mengembangkan fitur penambahan stok bahan melalui aplikasi.
+- Menambahkan tombol plus dan minus untuk mengatur jumlah stok.
+- Menampilkan preview jumlah stok sebelum perubahan disimpan.
 
-Apache Maven — Pengelolaan dependency project.
+### RPL M6 — Implementasi JasperReports
 
+Pada pertemuan M6 dilakukan pengembangan fitur laporan penjualan menggunakan JasperReports.
 
-## 📚 Progress
+- Menggunakan Jaspersoft Studio untuk membuat desain laporan.
+- Membuat template laporan `LaporanPenjualan.jrxml`.
+- Menghubungkan laporan dengan database MySQL.
+- Mengambil data dari tabel `transaksi`, `detail_transaksi`, dan `menu`.
+- Menampilkan data transaksi yang telah berstatus LUNAS.
+- Menambahkan informasi nama menu, jumlah, harga, dan subtotal.
+- Mengintegrasikan logo aplikasi ke dalam laporan.
+- Membuat `LaporanService.java` untuk proses pemanggilan dan pengelolaan laporan.
+- Mengintegrasikan JasperViewer untuk menampilkan preview laporan.
+- Menambahkan fitur export laporan ke format PDF.
+- Membuat halaman khusus laporan penjualan dengan tombol Preview Laporan dan Cetak PDF.
 
--  RPL M3 — Pengembangan Database dan Transaksi
+### RPL M7 — Pengembangan Menu dan Finalisasi Aplikasi
 
-    Pada pertemuan M3, kita melanjutkan pengembangan aplikasi dengan menambahkan beberapa fitur utama, yaitu:
-     - Menghubungkan aplikasi Java dengan database MySQL menggunakan JDBC.
-     - Membuat halaman Data Menu dan Stok Bahan.
-     - Menambahkan fitur transaksi pembelian beserta keranjang pesanan.
-     - Membuat perhitungan total pembayaran secara otomatis.
-     - Menambahkan proses konfirmasi pembayaran.
-     - Menyimpan data transaksi ke database dan menampilkan pembayaran yang berhasil pada halaman Riwayat Transaksi.
+Pada pertemuan M7 dilakukan pengembangan menu makanan dan minuman serta penyempurnaan data bahan dan resep pada aplikasi.
 
--  RPL M4 — Implementasi ORM Hibernate dan Pengembangan Tampilan
+- Menambahkan menu Nasi Sayur Original.
+- Menambahkan menu Nasi Sayur Premium.
+- Menambahkan menu Nasi Ikan.
+- Mengembangkan tampilan menu agar dapat digeser secara horizontal.
+- Menambahkan menu minuman Teh Manis, Teh Tawar, dan Air Putih.
+- Menambahkan pilihan penyajian minuman dingin dan biasa.
+- Menambahkan bahan baru berupa teh, gula, air, dan es.
+- Menambahkan satuan pada data bahan untuk mempermudah pengelolaan stok.
+- Menambahkan dan menyesuaikan data resep untuk menu makanan dan minuman.
+- Menyesuaikan data menu, bahan, dan resep pada database MySQL.
 
-    Pada pertemuan M4, kita berfokus pada penerapan Object-Relational Mapping (ORM) menggunakan framework Hibernate untuk meningkatkan struktur pengolahan data pada aplikasi. Pengembangan yang dilakukan meliputi:
-     - Menghubungkan aplikasi Java dengan database MySQL menggunakan JDBC.
-     - Menambahkan dependency Hibernate ORM pada konfigurasi Maven (pom.xml).
-     - Membuat class HibernateUtil.java untuk mengatur konfigurasi Hibernate dan koneksi ke MySQL.
-     - Membuat Entity Menu.java dan Bahan.java untuk memetakan tabel database menjadi objek Java.
-     - Membuat class DataDAO.java untuk mengambil data menu dan bahan menggunakan Hibernate Query Language (HQL).
-     - Mengintegrasikan Hibernate ke halaman Data Menu dan Stok Bahan sebagai pengganti pengambilan data menggunakan JDBC manual pada kedua halaman tersebut.
-     - Melakukan pengujian pengambilan data dari database melalui Hibernate.
-     - Memperbarui tampilan Data Menu dengan menambahkan deskripsi makanan, informasi komposisi, dan kotak harga agar lebih informatif serta menarik.
+## 🚀 Status Project
 
--  RPL M5 — Implementasi Spring Framework dan Hibernate
-
-    Pada pertemuan M5 dilakukan pengembangan aplikasi dengan mengimplementasikan Spring Framework dan Hibernate ORM untuk meningkatkan pengelolaan data serta efisiensi kode program.
-    Pengembangan yang dilakukan meliputi:
-     - Mengintegrasikan Spring Framework dan Hibernate dengan database MySQL.
-     - Menambahkan konfigurasi applicationContext.xml.
-     - Mengimplementasikan entity Bahan.java untuk pemetaan data bahan ke database.
-     - Menambahkan BahanService.java dan SpringUtil.java untuk pengelolaan data dan konfigurasi Spring.
-     - Mengembangkan fitur penambahan stok bahan secara langsung melalui aplikasi tanpa harus mengubah data secara manual di database.
-     - Menambahkan pilihan bahan, tombol plus dan minus, serta preview jumlah stok akhir.
-     - Memperbarui tampilan stok secara otomatis setelah perubahan berhasil disimpan ke database.
-
-- RPL M6 — Implementasi JasperReports dan Pembuatan Laporan Penjualan
-
-    Pada pertemuan M6 dilakukan pengembangan aplikasi dengan mengimplementasikan JasperReports dan Jaspersoft Studio untuk membuat laporan penjualan berdasarkan data transaksi yang tersimpan dalam database MySQL.
-
-    Pengembangan yang dilakukan meliputi:
-
-     - Menginstal dan mengonfigurasi Jaspersoft Studio 6.21.5 sebagai aplikasi untuk mendesain laporan.
-
-     - Membuat Data Adapter menggunakan JDBC untuk menghubungkan Jaspersoft Studio dengan database MySQL.
-
-     - Menggunakan MySQL Connector/J 9.5.0 sebagai driver koneksi database.
-
-     -Membuat project laporan dan file LaporanPenjualan.jrxml sebagai template laporan penjualan.
-
-     - Membuat query SQL untuk mengambil data transaksi, detail transaksi, dan menu yang memiliki status pembayaran LUNAS.
-
-     - Menambahkan field nama menu, jumlah pesanan, harga, dan subtotal ke dalam desain laporan.
-
-     - Menyesuaikan tampilan laporan dengan identitas Nasi Rames Kang Dadang, termasuk judul, warna, dan logo restoran.
-
-     - Menyiapkan integrasi JasperReports dengan aplikasi Java melalui konfigurasi Maven dan class LaporanService.java.
-
-Status: Pengembangan masih berlangsung. Integrasi dan pengujian preview laporan penjualan melalui aplikasi NetBeans akan dilanjutkan pada tahap berikutnya.
+Pengembangan aplikasi Nasi Rames Kang Dadang telah diselesaikan hingga pertemuan M7 sebagai bagian dari Praktikum Rekayasa Perangkat Lunak 2.
