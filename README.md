@@ -67,3 +67,27 @@ Apache Maven — Pengelolaan dependency project.
      - Mengembangkan fitur penambahan stok bahan secara langsung melalui aplikasi tanpa harus mengubah data secara manual di database.
      - Menambahkan pilihan bahan, tombol plus dan minus, serta preview jumlah stok akhir.
      - Memperbarui tampilan stok secara otomatis setelah perubahan berhasil disimpan ke database.
+
+- RPL M6 — Implementasi JasperReports dan Pembuatan Laporan Penjualan
+
+    Pada pertemuan M6 dilakukan pengembangan aplikasi dengan mengimplementasikan JasperReports dan Jaspersoft Studio untuk membuat laporan penjualan berdasarkan data transaksi yang tersimpan dalam database MySQL.
+
+    Pengembangan yang dilakukan meliputi:
+
+     - Menginstal dan mengonfigurasi Jaspersoft Studio 6.21.5 sebagai aplikasi untuk mendesain laporan.
+
+     - Membuat Data Adapter menggunakan JDBC untuk menghubungkan Jaspersoft Studio dengan database MySQL.
+
+     - Menggunakan MySQL Connector/J 9.5.0 sebagai driver koneksi database.
+
+     -Membuat project laporan dan file LaporanPenjualan.jrxml sebagai template laporan penjualan.
+
+     - Membuat query SQL untuk mengambil data transaksi, detail transaksi, dan menu yang memiliki status pembayaran LUNAS.
+
+     - Menambahkan field nama menu, jumlah pesanan, harga, dan subtotal ke dalam desain laporan.
+
+     - Menyesuaikan tampilan laporan dengan identitas Nasi Rames Kang Dadang, termasuk judul, warna, dan logo restoran.
+
+     - Menyiapkan integrasi JasperReports dengan aplikasi Java melalui konfigurasi Maven dan class LaporanService.java.
+
+Status: Pengembangan masih berlangsung. Integrasi dan pengujian preview laporan penjualan melalui aplikasi NetBeans akan dilanjutkan pada tahap berikutnya.
