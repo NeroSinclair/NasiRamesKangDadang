@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="LaporanPenjualan" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="626d5ebc-dbbf-4fe9-9c1d-cb0337f42f14">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="NasiRamesDB"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT
+    t.id_transaksi,
+    t.tanggal,
+    m.nama_menu,
+    d.jumlah,
+    d.harga,
+    d.subtotal
+FROM transaksi t
+JOIN detail_transaksi d
+    ON t.id_transaksi = d.id_transaksi
+JOIN menu m
+    ON d.id_menu = m.id_menu
+WHERE t.status = 'LUNAS'
+ORDER BY t.id_transaksi DESC]]>
+	</queryString>
+	<field name="id_transaksi" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="id_transaksi"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_transaksi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="transaksi"/>
+	</field>
+	<field name="tanggal" class="java.time.LocalDateTime">
+		<property name="com.jaspersoft.studio.field.name" value="tanggal"/>
+		<property name="com.jaspersoft.studio.field.label" value="tanggal"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="transaksi"/>
+	</field>
+	<field name="nama_menu" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nama_menu"/>
+		<property name="com.jaspersoft.studio.field.label" value="nama_menu"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="menu"/>
+	</field>
+	<field name="jumlah" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="jumlah"/>
+		<property name="com.jaspersoft.studio.field.label" value="jumlah"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="detail_transaksi"/>
+	</field>
+	<field name="harga" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="harga"/>
+		<property name="com.jaspersoft.studio.field.label" value="harga"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="detail_transaksi"/>
+	</field>
+	<field name="subtotal" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="subtotal"/>
+		<property name="com.jaspersoft.studio.field.label" value="subtotal"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="detail_transaksi"/>
+	</field>
+	<background>
+		<band/>
+	</background>
+	<title>
+		<band height="72">
+			<frame>
+				<reportElement mode="Opaque" x="-20" y="-20" width="595" height="92" backcolor="#990216" uuid="d0c232d7-6dee-44e3-9469-c0276d40fb49"/>
+				<staticText>
+					<reportElement x="100" y="20" width="300" height="30" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="a28d23e8-1567-40a9-bd31-0cb910c1bbf0">
+						<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					</reportElement>
+					<textElement>
+						<font size="20" isBold="true"/>
+					</textElement>
+					<text><![CDATA[NASI RAMES KANG DADANG]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="100" y="50" width="300" height="30" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="99410094-107e-46fd-8a40-331990edf354">
+						<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					</reportElement>
+					<textElement>
+						<font size="15" isBold="false"/>
+					</textElement>
+					<text><![CDATA[Laporan Penjualan]]></text>
+				</staticText>
+				<image>
+					<reportElement x="20" y="10" width="70" height="71" uuid="0c96ce24-09b7-42e7-804c-e17bca5a2137"/>
+					<imageExpression><![CDATA["C:/Users/Naufal Eka/Downloads/LOGO_IMAGE.png"]]></imageExpression>
+				</image>
+				<line>
+					<reportElement positionType="FixRelativeToBottom" x="100" y="49" width="299" height="1" forecolor="#FFFFFF" uuid="75427ac0-217d-4697-b112-b51b6364569a"/>
+				</line>
+			</frame>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="13"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="35">
+			<line>
+				<reportElement x="-20" y="20" width="595" height="1" forecolor="#666666" uuid="f67da6ad-3b36-4930-9e2b-68c564b50e5f"/>
+			</line>
+			<staticText>
+				<reportElement x="10" y="0" width="100" height="30" uuid="a0c2b2d1-cf08-47c0-9d1b-ec343250bfde">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2d6b40b1-9b0b-47b8-9d42-e22ade02f7a4"/>
+				</reportElement>
+				<textElement>
+					<font size="15"/>
+				</textElement>
+				<text><![CDATA[Menu]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="150" y="0" width="100" height="30" uuid="8e530c2a-40bd-4ede-b64c-b22329d22b4f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c9597a8a-611c-4429-94bf-e8ca70ff9bdd"/>
+				</reportElement>
+				<textElement>
+					<font size="15"/>
+				</textElement>
+				<text><![CDATA[jumlah]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="290" y="0" width="100" height="30" uuid="d7ad6c7a-df06-4071-8c60-1d0ca7777c11">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9da4ff56-fd36-4f26-8564-c4f37de8033f"/>
+				</reportElement>
+				<textElement>
+					<font size="15"/>
+				</textElement>
+				<text><![CDATA[harga]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="444" y="0" width="100" height="30" uuid="bd4b5315-3824-4752-be2b-f5d6025f4e1d">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9dc56282-9079-4cd3-9dd1-0b3c7d6177d8"/>
+				</reportElement>
+				<textElement>
+					<font size="15"/>
+				</textElement>
+				<text><![CDATA[subtotal]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="75">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="19" width="555" height="1" uuid="12eb9962-e6b2-42b3-b99d-ec079b2d51cd"/>
+			</line>
+			<textField>
+				<reportElement x="10" y="40" width="100" height="30" uuid="70a6ab4f-6da6-4ef5-a790-9ded04fce3c1">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2d6b40b1-9b0b-47b8-9d42-e22ade02f7a4"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{nama_menu}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="150" y="40" width="100" height="30" uuid="0097b530-46e2-4124-9a23-4c41186937f1">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c9597a8a-611c-4429-94bf-e8ca70ff9bdd"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{jumlah}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="292" y="40" width="100" height="30" uuid="b14a61a7-5017-4be3-8405-9bebba151f04">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9da4ff56-fd36-4f26-8564-c4f37de8033f"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{harga}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="444" y="40" width="100" height="30" uuid="2bbf21ad-b4f9-4594-99ee-6ae495f38f0f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9dc56282-9079-4cd3-9dd1-0b3c7d6177d8"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{subtotal}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band/>
+	</columnFooter>
+	<pageFooter>
+		<band height="17">
+			<textField>
+				<reportElement mode="Opaque" x="0" y="4" width="515" height="13" backcolor="#E6E6E6" uuid="8a6ef8e2-f32a-4824-a8e9-94d3ef32bf17"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement mode="Opaque" x="515" y="4" width="40" height="13" backcolor="#E6E6E6" uuid="278acf82-d470-4156-8f0d-c745b081dca9"/>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="EEEEE dd MMMMM yyyy">
+				<reportElement x="0" y="4" width="100" height="13" uuid="f4a16e9f-4bd0-4f3d-9ed8-894c92aa1ec7"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band/>
+	</summary>
+</jasperReport>

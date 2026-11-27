@@ -70,12 +70,7 @@ public class Main extends JFrame {
             tombol.setMaximumSize(new Dimension(198,40));
             tombol.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
-            tombol.addActionListener(e->{
-                if(page.equals("Laporan Penjualan"))
-                    LaporanService.buka(this);
-                else
-                    tampil(page);
-            });
+            tombol.addActionListener(e->tampil(page));
 
             tombol.addMouseListener(new MouseAdapter() {
                 public void mouseEntered(MouseEvent e) {

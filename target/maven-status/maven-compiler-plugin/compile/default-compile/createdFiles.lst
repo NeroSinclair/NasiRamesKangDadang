@@ -3,6 +3,7 @@ com\mycompany\nasirameskangdadang\Koneksi.class
 com\mycompany\nasirameskangdadang\HibernateUtil.class
 com\mycompany\nasirameskangdadang\DataPanel$1.class
 com\mycompany\nasirameskangdadang\NasiRamesKangDadang.class
+com\mycompany\nasirameskangdadang\DataPanel$4.class
 com\mycompany\nasirameskangdadang\Main$FadePanel.class
 com\mycompany\nasirameskangdadang\Main.class
 com\mycompany\nasirameskangdadang\LaporanService.class
